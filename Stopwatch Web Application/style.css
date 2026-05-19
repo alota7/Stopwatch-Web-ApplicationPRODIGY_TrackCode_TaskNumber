@@ -1,0 +1,380 @@
+/* Premium Theme Variables */
+:root {
+    /* Changed background colors: deep warm gradient (sunset/peach/purple) to contrast previous cool colors */
+    --bg-dark: #1a0b2e;
+    --card-bg: rgba(30, 20, 50, 0.4);
+    --card-border: rgba(255, 255, 255, 0.1);
+    
+    --accent-start: #00e676;
+    --accent-start-glow: rgba(0, 230, 118, 0.4);
+    
+    --accent-pause: #ffea00;
+    --accent-pause-glow: rgba(255, 234, 0, 0.4);
+    
+    --accent-lap: #00b0ff;
+    --accent-lap-glow: rgba(0, 176, 255, 0.4);
+    
+    --accent-reset: #ff1744;
+    --accent-reset-glow: rgba(255, 23, 68, 0.4);
+
+    --text-primary: #ffffff;
+    --text-secondary: #b3a5c4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ambient Background Blobs (Changed Colors) */
+.ambient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    z-index: 0;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(255, 64, 129, 0.2) 0%, rgba(0,0,0,0) 70%);
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(101, 31, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    top: 40%;
+    left: 40%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, rgba(255, 171, 64, 0.15) 0%, rgba(0,0,0,0) 70%);
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(5%, 5%) scale(1.1); }
+    100% { transform: translate(-5%, -5%) scale(0.9); }
+}
+
+.fade-in {
+    animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.app-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+/* Premium Glass Cards */
+.premium-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+/* Stopwatch Card Layout */
+.stopwatch-card {
+    padding: 40px 30px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.time-container {
+    margin-bottom: 40px;
+}
+
+/* Timer Typography */
+.timer-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 4.5rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+    background: linear-gradient(to bottom right, #ffffff, #d8ccf0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.1));
+    margin: 0;
+    line-height: 1;
+}
+
+.ms-display {
+    font-size: 0.45em;
+    color: var(--text-secondary);
+    -webkit-text-fill-color: var(--text-secondary);
+    margin-left: 4px;
+}
+
+/* Button Group Layout */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Action Buttons */
+.action-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 100px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex: 1;
+    min-width: 110px;
+}
+
+.action-btn svg {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Specific Buttons */
+.btn-start {
+    background: rgba(0, 230, 118, 0.1);
+    color: var(--accent-start);
+    border-color: rgba(0, 230, 118, 0.2);
+}
+.btn-start:hover:not(:disabled) {
+    background: var(--accent-start);
+    color: #000;
+    box-shadow: 0 0 30px var(--accent-start-glow);
+    transform: translateY(-4px);
+}
+.btn-start:hover:not(:disabled) svg {
+    transform: scale(1.2);
+}
+
+.btn-pause {
+    background: rgba(255, 234, 0, 0.1);
+    color: var(--accent-pause);
+    border-color: rgba(255, 234, 0, 0.2);
+}
+.btn-pause:hover:not(:disabled) {
+    background: var(--accent-pause);
+    color: #000;
+    box-shadow: 0 0 30px var(--accent-pause-glow);
+    transform: translateY(-4px);
+}
+
+.btn-lap {
+    background: rgba(0, 176, 255, 0.1);
+    color: var(--accent-lap);
+    border-color: rgba(0, 176, 255, 0.2);
+}
+.btn-lap:hover:not(:disabled) {
+    background: var(--accent-lap);
+    color: #fff;
+    box-shadow: 0 0 30px var(--accent-lap-glow);
+    transform: translateY(-4px);
+}
+
+.btn-reset {
+    background: rgba(255, 23, 68, 0.1);
+    color: var(--accent-reset);
+    border-color: rgba(255, 23, 68, 0.2);
+}
+.btn-reset:hover:not(:disabled) {
+    background: var(--accent-reset);
+    color: #fff;
+    box-shadow: 0 0 30px var(--accent-reset-glow);
+    transform: translateY(-4px);
+}
+.btn-reset:hover:not(:disabled) svg {
+    transform: rotate(-180deg);
+}
+
+/* Laps Section Layout */
+.laps-card {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.laps-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 8px;
+}
+
+.title-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.lap-count-badge {
+    background: #ffffff;
+    color: #000000;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.laps-list {
+    list-style: none;
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-right: 8px;
+}
+
+.laps-list::-webkit-scrollbar {
+    width: 4px;
+}
+.laps-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.laps-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.laps-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    color: var(--text-secondary);
+}
+
+.empty-icon {
+    opacity: 0.5;
+    margin-bottom: 12px;
+}
+
+.empty-text {
+    font-size: 1rem;
+}
+
+/* Lap Items */
+.lap-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lap-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(8px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.lap-index {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.lap-duration {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .stopwatch-card {
+        padding: 30px 20px;
+    }
+    
+    .timer-text {
+        font-size: 3.5rem;
+    }
+    
+    .action-btn {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        min-width: 100px;
+    }
+}

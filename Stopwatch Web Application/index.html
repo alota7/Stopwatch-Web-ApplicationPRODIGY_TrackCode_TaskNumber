@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Stopwatch</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Ambient Background Elements -->
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+
+    <div class="app-container fade-in">
+        <!-- Stopwatch Card -->
+        <div class="premium-card stopwatch-card">
+            <div class="time-container">
+                <h1 class="timer-text" id="display">00:00:00<span class="ms-display">.00</span></h1>
+            </div>
+            
+            <div class="button-group">
+                <button class="action-btn btn-start" id="startBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Start
+                </button>
+                <button class="action-btn btn-pause" id="pauseBtn" disabled>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    Pause
+                </button>
+                <button class="action-btn btn-lap" id="lapBtn" disabled>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+                    Lap
+                </button>
+                <button class="action-btn btn-reset" id="resetBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Laps Section -->
+        <div class="premium-card laps-card">
+            <div class="laps-header">
+                <h4 class="title-text">Lap History</h4>
+                <span class="lap-count-badge" id="lapCountBadge">0 Laps</span>
+            </div>
+            <ul class="laps-list" id="lapsList">
+                <!-- Laps will be populated here -->
+                <li class="empty-state" id="emptyLapsState">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor" class="empty-icon"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                    <span class="empty-text">No laps recorded yet</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
